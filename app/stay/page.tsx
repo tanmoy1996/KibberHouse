@@ -34,6 +34,8 @@ const housePhotos = [
   photos.waitingArea,
   photos.corridor,
   photos.staircase,
+  photos.commonRoomLibrary,
+  photos.bookshelf,
   photos.winter,
 ];
 
@@ -77,8 +79,8 @@ export default function Page() {
       <section className="home-hero" data-tone="dark" aria-label="Check availability">
         <div className="home-hero__media">
           <Image
-            src={photos.bedDetail.src}
-            alt={photos.bedDetail.alt}
+            src={photos.bedroom.src}
+            alt={photos.bedroom.alt}
             fill
             preload
             sizes="100vw"

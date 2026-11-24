@@ -84,12 +84,13 @@ export default function Page() {
 
       <section className="experiences-hero" data-tone="dark" aria-labelledby="experiences-title">
         <Image
-          src="/media/experiences-starry-night.webp"
-          alt="Stars and the Milky Way above snowy mountains and the warmly lit Kibber House"
+          src={photos.milkyWayWindow.src}
+          alt={photos.milkyWayWindow.alt}
           fill
           preload
           sizes="100vw"
           className="experiences-hero__image"
+          style={{ objectPosition: "30% 45%" }}
         />
         <div className="experiences-hero__veil" aria-hidden="true" />
         <div className="experiences-hero__copy">

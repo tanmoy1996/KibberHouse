@@ -6,16 +6,16 @@ export type MediaAsset = {
   credit?: string;
 };
 export const photos = {
-  bedroom: { src: "/media/bedroom.webp", alt: "Warm wood-lined bedroom with a stove and mountain views through two windows", width: 1678, height: 937 },
-  bedDetail: { src: "/media/bed-detail.jpg", alt: "A warmly lit Kibber House bed dressed with a red patterned textile", width: 1571, height: 1001 },
-  bedLayersPhoto: { src: "/media/bed-layers-photo.jpg", alt: "The layered mattress, electric blanket, quilts and pillows prepared for a cold night", width: 1764, height: 891 },
+  bedroom: { src: "/media/house/bedroom-stove.webp", alt: "A wood-beamed double room with a bukhari stove, two armchairs and sunlit mountain-facing windows", width: 2000, height: 1500 },
+  bedDetail: { src: "/media/house/bed-detail.webp", alt: "A freshly made double bed with white quilts and patterned cushions against wood panelling", width: 2000, height: 1500 },
+  bedLayersPhoto: { src: "/media/house/double-room.webp", alt: "A double bed made up with layered quilts in a wood-panelled room beside a mountain window", width: 2000, height: 1500 },
   exteriorSnow: { src: "/media/kibber-house-snow-aerial.webp", alt: "Aerial view of Kibber House after fresh snow, with terraced fields and snow-capped peaks behind", objectPosition: "58% 62%", width: 2400, height: 1350 },
-  commonSpace: { src: "/media/common-space.webp", alt: "Wood-lined common room with prayer flags and a central stove", width: 941, height: 1672 },
-  greenhouse: { src: "/media/greenhouse.webp", alt: "Sunlit greenhouse lounge with patterned cushions", width: 941, height: 1672 },
-  window: { src: "/media/window.webp", alt: "Mountain and field views through the wooden windows", width: 1448, height: 1086 },
-  waitingArea: { src: "/media/waiting-area.webp", alt: "Seating and tea beside the stove", width: 941, height: 1671 },
-  corridor: { src: "/media/corridor.webp", alt: "A sunny desk at the end of the wood-lined corridor", width: 941, height: 1670 },
-  staircase: { src: "/media/staircase.webp", alt: "Sunlight on the wooden staircase", width: 941, height: 1670 },
+  commonSpace: { src: "/media/house/common-room.webp", alt: "The long common room, with floor seating and carved low tables along both walls and a bukhari stove in the middle", width: 2000, height: 1500 },
+  greenhouse: { src: "/media/house/sitting-room.webp", alt: "Sunlit sitting room with Tibetan floor seating, a carved table and a bukhari stove beside the windows", width: 2000, height: 1125 },
+  window: { src: "/media/house/window.webp", alt: "Mountain views through a wooden window in one of the rooms", width: 2000, height: 1500 },
+  waitingArea: { src: "/media/house/sitting-room-wide.webp", alt: "Floor seating, a patterned rug and a carved table in the sunny sitting room", width: 2000, height: 1500 },
+  corridor: { src: "/media/house/corridor-desk.webp", alt: "A writing desk and chair beneath a window at the end of a wood-panelled corridor", width: 1500, height: 2000 },
+  staircase: { src: "/media/house/staircase.webp", alt: "Light pouring through the tall window above the wooden staircase", width: 1126, height: 2000 },
   winter: { src: "/media/winter-view.webp", alt: "Kibber House surrounded by fresh snow", width: 1731, height: 909 },
   welcome: { src: "/media/welcome-table.webp", alt: "Dried fruit and a carved wooden bowl on the welcome table", width: 1238, height: 2200 },
   dryFruit: { src: "/media/dry-fruit.webp", alt: "Sunlight on almonds, cashews, pistachios and raisins", width: 1237, height: 2200 },
@@ -24,14 +24,31 @@ export const photos = {
   fields: { src: "/media/village-fields.webp", alt: "Village houses and green fields beneath steep mountains", width: 1238, height: 2200 },
   yak: { src: "/media/yak.webp", alt: "A yak grazing beside a village path", width: 1237, height: 2200 },
   night: { src: "/media/night-view.webp", alt: "Stars above the dark mountain skyline", width: 941, height: 1672 },
-  nightSkyWide: { src: "/media/night-sky-wide.webp", alt: "The Milky Way over snow-capped peaks, with the lit windows of Kibber House below", width: 1672, height: 941 },
-  nutsAndTea: { src: "/media/nuts-and-tea.jpg", alt: "Tea and a bowl of dried fruit and nuts served in warm sunlight", width: 1254, height: 1254 },
-  snowLeopard: { src: "/media/generated-wildlife-hero.webp", alt: "Snow leopard resting among pale Himalayan rocks", objectPosition: "12% 40%", width: 1672, height: 941 },
-  kibberVillage: { src: "/media/generated-kibber-hero.webp", alt: "Whitewashed houses of Kibber village above barley fields and snow peaks", objectPosition: "72% 60%", width: 1672, height: 941 },
+  milkyWayRidge: { src: "/media/night/milky-way-ridge.webp", alt: "The Milky Way rising over the mountain ridge, with the lights of a village glowing below", width: 941, height: 1672 },
+  milkyWayWindow: { src: "/media/night/milky-way-window.webp", alt: "The Milky Way seen from a Kibber House window, above dark peaks and the lit village across the valley", width: 1086, height: 1448 },
+  orionWindow: { src: "/media/night/orion-window.webp", alt: "Orion over the moonlit hills, framed by a Kibber House window", width: 1086, height: 1448 },
+  teaStation: { src: "/media/house/tea-station.webp", alt: "The in-room tea station: kettle, flask, cups and coffee on a pine cabinet", width: 2000, height: 1500 },
   keyMonastery: { src: "/media/key-monastery.webp", alt: "Key Monastery stacked on its hilltop beneath a deep blue Spiti sky", objectPosition: "50% 42%", width: 1440, height: 2560 },
-  superDeluxe: { src: "/media/super-deluxe-suite.webp", alt: "The Super Deluxe suite: a wood-beamed bedroom with a red woven rug, two sitting chairs and corner windows onto the mountains", width: 1448, height: 1086 },
-  roomSunset: { src: "/media/generated-stay-hero.webp", alt: "A spacious wood-beamed bedroom with sunset light through two mountain-facing windows", width: 1672, height: 941 },
+  superDeluxe: { src: "/media/house/suite-corner-windows.webp", alt: "The Super Deluxe suite: a wood-beamed bedroom with corner windows onto the mountains and a patterned rug", width: 2000, height: 1500 },
   route: { src: "/media/route-to-kibber.webp", alt: "Illustrated routes from Delhi to Kibber via Manali and Shimla", width: 941, height: 1672 },
+  // More real photographs from around the house.
+  bedroomSun: { src: "/media/house/bedroom-sun.webp", alt: "Morning sun across a double room with a stove and two windows", width: 2000, height: 1500 },
+  bedroomMorning: { src: "/media/house/bedroom-morning.webp", alt: "A wood-beamed double room with armchairs by the window", width: 2000, height: 1500 },
+  doubleRoomWindow: { src: "/media/house/double-room-window.webp", alt: "A double room with a wide window onto the valley", width: 2000, height: 1500 },
+  twinRoom: { src: "/media/house/twin-room.webp", alt: "A twin room with two single beds beneath a mountain-facing window", width: 2000, height: 1500 },
+  roomSeating: { src: "/media/house/room-seating.webp", alt: "Two chairs by the window in a room with a tea station and stove", width: 2000, height: 1500 },
+  bigWindow: { src: "/media/house/big-window.webp", alt: "Sun streaming through a large window over the slopes around Kibber", width: 2000, height: 1500 },
+  windowChair: { src: "/media/house/window-chair.webp", alt: "A wooden armchair beside a window looking across the valley", width: 2000, height: 1500 },
+  windowSeat: { src: "/media/house/window-seat.webp", alt: "A deep window seat looking out on the hillside", width: 2000, height: 1500 },
+  commonRoomLibrary: { src: "/media/house/common-room-library.webp", alt: "The common room looking towards the shelves of books and games", width: 2000, height: 1500 },
+  boardGames: { src: "/media/house/board-games.webp", alt: "Board games stacked on a shelf for long evenings", width: 1500, height: 2000 },
+  bookshelf: { src: "/media/house/bookshelf.webp", alt: "A shelf of books on Spiti, travel and snow leopards", width: 1500, height: 2000 },
+  hallway: { src: "/media/house/corridor.webp", alt: "A long wood-panelled corridor beneath a timber ceiling", width: 1500, height: 2000 },
+  landing: { src: "/media/house/landing.webp", alt: "Chairs on the landing beneath a string of prayer flags", width: 1500, height: 2000 },
+  stairsUp: { src: "/media/house/stairs-up.webp", alt: "Tiled stairs with a wooden rail climbing to the upper floor", width: 1500, height: 2000 },
+  kitchen: { src: "/media/house/kitchen.webp", alt: "The house kitchen, where the meals are cooked", width: 2000, height: 1500 },
+  bathroom: { src: "/media/house/bathroom.webp", alt: "An attached bathroom with a geyser and window", width: 2000, height: 1500 },
+  bathroomTiled: { src: "/media/house/bathroom-tiled.webp", alt: "A tiled attached bathroom with a geyser, washbasin and mirror", width: 2000, height: 1500 },
 } satisfies Record<string, MediaAsset & { width: number; height: number }>;
 
 export const media = {
@@ -50,12 +67,6 @@ export const mediaLoading = {
   subsequent: { priority: false, sizes: "100vw" },
 } as const;
 
-export const pageHeroes = {
-  stay: {
-    src: "/media/generated-stay-hero.webp",
-    alt: "Warm wood-lined bedroom at Kibber House overlooking the mountains",
-  },
-} satisfies Record<string, MediaAsset>;
 
 // Our own wildlife photographs from the high slopes of Spiti, resized to WebP.
 const w = (name: string, alt: string, height = 1350) => ({ src: `/media/wildlife/${name}.webp`, alt, width: 1800, height, credit: "Tanzin Tsewang" });

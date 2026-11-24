@@ -12,7 +12,7 @@ export function InteriorRevealScene() {
     >
       <p>
         Through the door and out of the wind. Wood-lined corridors, a stove
-        kept lit, and a common room hung with prayer flags.
+        kept lit, and a common room lined with floor seating.
       </p>
     </SceneScaffold>
   );

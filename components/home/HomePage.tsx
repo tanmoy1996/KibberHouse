@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { EntryReady } from "@/components/loading/EntryExperience";
-import { HomeHeroVideo } from "./HomeHeroVideo";
 import { HomeAvailability } from "./HomeAvailability";
 import { HomeRoomsBanner } from "./HomeRoomsBanner";
 import { HomeGallery } from "./HomeGallery";
@@ -39,7 +38,7 @@ const gallery = [
   photos.bedDetail,
   wildlife.ibexSnowfall,
   photos.fields,
-  photos.night,
+  photos.milkyWayWindow,
   photos.window,
   photos.winter,
   photos.dryFruit,
@@ -53,7 +52,15 @@ export function HomePage() {
 
       <section className="home-hero" data-tone="dark" aria-label="Kibber House">
         <div className="home-hero__media">
-          <HomeHeroVideo />
+          <Image
+            src={photos.exteriorSnow.src}
+            alt={photos.exteriorSnow.alt}
+            fill
+            preload
+            sizes="100vw"
+            className="home-hero__image"
+            style={{ objectPosition: photos.exteriorSnow.objectPosition }}
+          />
           <div className="home-hero__veil" aria-hidden="true" />
           <p className="home-hero__tagline">
             <span>Arrive as a guest.</span> <span>Leave as family!</span>
@@ -248,8 +255,8 @@ export function HomePage() {
           <div className="home-contact__left">
             <figure className="home-contact__small" data-reveal="curtain">
               <Image
-                src={photos.nutsAndTea.src}
-                alt={photos.nutsAndTea.alt}
+                src={photos.teaStation.src}
+                alt={photos.teaStation.alt}
                 fill
                 sizes="(min-width: 800px) 30vw, 88vw"
               />
