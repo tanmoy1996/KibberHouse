@@ -63,7 +63,8 @@ export function estimateStay({
   const parts = segments(checkIn, nights);
   if (!parts) return { kind: "on-request" };
 
-  // Two guests share a room; a third adult takes an extra bed rather than another room.
+  // Room rent covers one or two guests; a third adult takes an extra bed rather than
+  // another room. Food is charged per person, for adults and children 5–11 alike.
   const totalRooms = rooms.reduce((sum, room) => sum + room.count, 0);
   const roomCount = Math.min(totalRooms, Math.max(1, Math.ceil(adults / 3)));
   const extraAdults = Math.max(0, adults - roomCount * 2);
@@ -80,9 +81,10 @@ export function estimateStay({
       const rate = tariff.rooms[room.id][season];
       lines.push({ label: `${room.name} room${suffix}`, detail: per(count, "room", rate), amount: count * rate * n });
     }
+    const guests = adults + children;
     if (tariff.meals[meal] > 0) {
       const rate = tariff.meals[meal];
-      lines.push({ label: `Meals · ${meal}${suffix}`, detail: per(roomCount, "room", rate), amount: roomCount * rate * n });
+      lines.push({ label: `Meals · ${meal}${suffix}`, detail: per(guests, "guest", rate), amount: guests * rate * n });
     }
     if (extraAdults > 0) {
       const rate = tariff.extraAdult[season];

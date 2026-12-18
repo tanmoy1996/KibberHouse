@@ -158,9 +158,10 @@ export default function Page() {
                 </ul>
                 <div className="stay-rate">
                   <div>
-                    <p className="home-kicker">Room rent · per night, two guests</p>
+                    <p className="home-kicker">Room rent · on-season, per night, one or two guests</p>
                     <p className="stay-rate__note">
-                      Tea twice daily included. <a href="#meals">Meals extra</a>.
+                      Off-season (Apr–Jul) {formatInr(tariff.rooms[room.id].off)}. Tea twice daily
+                      included. <a href="#meals">Food extra, per person</a>.
                     </p>
                   </div>
                   <p className="price">
@@ -184,9 +185,10 @@ export default function Page() {
             <p className="home-kicker">Tariff</p>
             <h2 id="rates-title">How the rates work</h2>
             <p>
-              Room rent plus your meal plan, per room per night for two. You pay in Indian
+              Room rent per room per night, plus food per person per night. On-season is{" "}
+              {tariff.seasons.on.dates}, off-season {tariff.seasons.off.dates}. You pay in Indian
               rupees; dollar figures are a guide at ₹{tariff.usdRate} to $1. Taxes are extra
-              where applicable.
+              where applicable. Rates valid {tariff.validity}.
             </p>
           </header>
           <dl className="book-policies__list" data-reveal="fade">
@@ -197,13 +199,13 @@ export default function Page() {
             <div>
               <dt>Extra adult</dt>
               <dd>
-                {both(tariff.extraAdult.on)} per night
+                {both(tariff.extraAdult.on)} per night for a third guest in a room, plus food
               </dd>
             </div>
             <div>
               <dt>Child 5–11</dt>
               <dd>
-                {both(tariff.child.on)} per night. Under 5
+                {both(tariff.child.on)} per night, plus food. Under 5
                 stays free sharing a bed; 12 and over is charged as an adult.
               </dd>
             </div>
@@ -265,7 +267,7 @@ export default function Page() {
               </ul>
             </div>
             <div data-reveal="fade">
-              <p className="home-kicker">Meal plans · per head per night, on top of room rent</p>
+              <p className="home-kicker">Meal plans · per person per night, on top of room rent</p>
               <dl className="stay-meals">
                 {house.mealPlans.map((plan) => (
                   <div key={plan.code}>
@@ -284,6 +286,7 @@ export default function Page() {
                   </div>
                 ))}
               </dl>
+              <p className="stay-rate__note">Charged for every guest aged 5 and over; under 5 eat free.</p>
             </div>
           </div>
         </div>

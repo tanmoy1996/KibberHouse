@@ -37,9 +37,10 @@ function segments(checkIn: string, nights: number) {
   return result;
 }
 
-// Bill lines from the website tariff (content/tariff.ts). Rates are per room per
-// night for two sharing; a third adult or more pays the extra-adult rate, and
-// children 5–11 the child rate. Nights without a tariff get a 0 rate to fill in.
+// Bill lines from the website tariff (content/tariff.ts). Room rent is per room,
+// the same for one or two guests; adults beyond two per room pay the extra-adult
+// rate and children 5–11 the child rate. Food is per person per night for every
+// adult and child 5–11. Nights without a tariff get a 0 rate to fill in.
 export function tariffLines(stay: StayInput): TariffLine[] {
   const nights = nightsBetween(stay.checkIn, stay.checkOut);
   const totalRooms = rooms.reduce((sum, room) => sum + (stay.roomCounts[room.id] || 0), 0);
@@ -47,6 +48,7 @@ export function tariffLines(stay: StayInput): TariffLine[] {
 
   const parts = segments(stay.checkIn, nights);
   const extraAdults = Math.max(0, stay.adults - totalRooms * 2);
+  const guests = stay.adults + stay.children;
   const lines: TariffLine[] = [];
 
   for (const part of parts) {
@@ -64,13 +66,6 @@ export function tariffLines(stay: StayInput): TariffLine[] {
         rate: part.season ? tariff.rooms[room.id][part.season] : 0,
       });
     }
-    if (tariff.meals[stay.meal] > 0) {
-      lines.push({
-        description: `Meal plan ${stay.meal}${range} — ${times(totalRooms, "room")}`,
-        qty: totalRooms * part.nights,
-        rate: tariff.meals[stay.meal],
-      });
-    }
     if (extraAdults > 0) {
       lines.push({
         description: `Extra adult, ${season}${range} — ${times(extraAdults, "adult")}`,
@@ -83,6 +78,13 @@ export function tariffLines(stay: StayInput): TariffLine[] {
         description: `Child (5–11 yrs), ${season}${range} — ${times(stay.children, "child", "children")}`,
         qty: stay.children * part.nights,
         rate: part.season ? tariff.child[part.season] : 0,
+      });
+    }
+    if (tariff.meals[stay.meal] > 0 && guests > 0) {
+      lines.push({
+        description: `Food, meal plan ${stay.meal}${range} — ${times(guests, "person", "people")}`,
+        qty: guests * part.nights,
+        rate: tariff.meals[stay.meal],
       });
     }
   }
