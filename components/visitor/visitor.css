@@ -1,0 +1,116 @@
+/* Visitor log (staff check-in) page. Reuses the booking form's field styles. */
+.visitor-form {
+  display: grid;
+  gap: clamp(3rem, 6vw, 4.5rem);
+  width: min(48rem, 90%);
+  margin-inline: auto;
+}
+.visitor-form .book-field select {
+  width: 100%;
+  padding: 0.55rem 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 300 1rem/1.5 var(--font-karla), sans-serif;
+}
+.visitor-form .book-field select:focus {
+  outline: none;
+  border-bottom-color: var(--ink);
+}
+.visitor-docs {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 2rem;
+}
+.visitor-docs > .book-field__label {
+  margin: 0;
+}
+.visitor-docs__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.visitor-docs__button,
+.visitor-docs__remove {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: 400 var(--text-label)/1.2 var(--font-karla), sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.visitor-docs__button:hover:not(:disabled),
+.visitor-docs__button:focus-visible {
+  background: var(--ink);
+  color: var(--background);
+}
+.visitor-docs__button:disabled,
+.visitor-docs__remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.visitor-docs__list {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.visitor-docs__item {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.5rem;
+  border: 1px solid var(--rule);
+}
+.visitor-docs__thumb {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--muted);
+  font-size: var(--text-label);
+  letter-spacing: 0.1em;
+}
+.visitor-docs__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.visitor-docs__meta {
+  display: grid;
+  min-width: 0;
+}
+.visitor-docs__meta span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.visitor-docs__meta small {
+  color: var(--muted);
+}
+.visitor-docs__remove {
+  padding: 0.5rem 0.8rem;
+  border-color: transparent;
+  color: var(--muted);
+}
+.visitor-docs .book-field__hint[data-over] {
+  color: var(--color-madder);
+}
+.visitor-form__footer {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 24rem;
+}
+@media (max-width: 40rem) {
+  .visitor-page .book-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
