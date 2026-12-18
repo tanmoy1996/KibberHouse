@@ -4,6 +4,7 @@ import { SocialIcon, type SocialIconName } from "@/components/ui/SocialIcon";
 import {
   footerNavigation,
   legalNavigation,
+  staffNavigation,
 } from "@/content/navigation";
 import { contact, contactPeople } from "@/content/contact";
 import { house } from "@/content/house";
@@ -82,6 +83,11 @@ export function SiteFooter() {
             {legalNavigation.map((item) => (
               <li key={item.label}>
                 <Link href={item.href}>{item.label}</Link>
+              </li>
+            ))}
+            {staffNavigation.map((item) => (
+              <li key={item.label}>
+                <Link href={item.href} rel="nofollow" prefetch={false}>{item.label}</Link>
               </li>
             ))}
           </ul>
