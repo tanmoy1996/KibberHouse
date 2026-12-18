@@ -2,7 +2,7 @@ import { wildlife } from "./media";
 
 // The field guide: what lives, grows and lies around Kibber, and when to see it.
 // Months are 1–12. `months` is when it can be seen at all; `best` is when it is
-// easiest (for wild plants, when it flowers). Crops and rocks show no months. Our own photographs carry Tanzin Tsewang's credit; the rest are from
+// easiest (for wild plants, when it flowers). Crops and rocks show no months. Our own photographs carry their photographer's credit; the rest are from
 // Wikimedia Commons under the licence shown (keep the credit with each photo).
 
 export const guideCategories = {
@@ -101,6 +101,8 @@ const commonsPhotos = {
   shelduck: photo("shelduck", 800, 600, "A pair of orange ruddy shelducks on water", "Rohit Sharma", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:2021-01-30_Ruddy_Shelduck_pair_at_Keoladeo,_Rajasthan,_India.jpg"),
   wallcreeper: photo("wallcreeper", 800, 587, "A wallcreeper showing its crimson wing patches on a rock", "Imran Shah", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Wallcreeper_(Tichodroma_muraria)_(51181111456).jpg"),
   hillpigeon: photo("hillpigeon", 800, 575, "A hill pigeon with a pale tail band on the ground", "gilgit2", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Hill_Pigeon_(Columba_rupestris)_-_48728993017.jpg"),
+  eagleowl: photo("eagleowl", 800, 833, "A Eurasian eagle-owl with orange eyes and long ear tufts, perched in snow", "Kamil", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Bubo_bubo_winter_1.jpg"),
+  littleowl: photo("littleowl", 800, 533, "A pale little owl with yellow eyes on a rock in a dry canyon", "Максат79", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BC%D0%BE%D0%B2%D1%8B%D0%B9_%D1%81%D1%8B%D1%87._%D0%A1%D0%BE%D0%B2%D0%B0_%D0%B2_%D0%BA%D0%B0%D0%BD%D1%8C%D0%BE%D0%BD%D0%B5_%D1%83%D1%80%D0%BE%D1%87%D0%B8%D1%89%D0%B0_%D0%91%D0%BE%D0%B7%D0%B6%D1%8B%D1%80%D0%B0._01.jpg"),
   snowpigeon: photo("snowpigeon", 800, 533, "A pale snow pigeon with a dark head on rocks", "Dibyendu Ash", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Snow-Pigeon_Nathang_Valley_Sikkim_13.05.2014.jpg"),
   bluepoppy: photo("bluepoppy", 800, 591, "Violet-blue flowers of the prickly blue poppy", "Missbge", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Meconopsis_horridula.JPG"),
   edelweiss: photo("edelweiss", 800, 531, "Woolly white star-shaped edelweiss flowers (the Alpine species, a close relative)", "Böhringer Friedrich", "CC BY-SA 2.5", "https://commons.wikimedia.org/wiki/File:Alpen_Edelwei%C3%9F,_Leontopodium_alpinum_2.JPG"),
@@ -112,8 +114,6 @@ const commonsPhotos = {
   horse: photo("horse", 800, 533, "Packhorses crossing the Lingti river suspension bridge in Spiti", "Mike Shaw", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Packhorses_crossing_Lingti_River_suspension_bridge,_near_Rama,_Spiti_Valley,_Himachal_Pradesh,_India_04.jpg"),
   caragana: photo("caragana", 800, 533, "Close-up of a spiny caragana shrub near Kibber", "Timothy A. Gonsalves", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Caragana_Versicolor_Shrubs_Closeup_Kibber_Spiti_Jun18_D72_7262.jpg"),
   seabuckthorn: photo("seabuckthorn", 679, 800, "Clusters of orange seabuckthorn berries", "Karunakar Rayker", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Seabuckthorn_berries,_Nubra_valley,_Ladakh.jpg"),
-  barley: photo("barley", 800, 600, "A ripe, golden ear of six-row barley with long bristles", "Alexander von Halem", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Hordeum_vulgare_f._hexastichon,_ripe_ear.jpg"),
-  pea: photo("pea", 800, 661, "A basket heaped with freshly picked green pea pods among the pea plants", "George Chernilevsky", "Public domain", "https://commons.wikimedia.org/wiki/File:Peas_in_pods_2016_G1.jpg"),
   apple: photo("apple", 800, 538, "Terraced apple orchards in Kinnaur", "Sumita Roy Dutta", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Apple_orchard_at_Up_Mohal_Dubling.jpg"),
   fossil: photo("fossil", 800, 600, "Black stones with spiral ammonite fossils, the kind that weather out of Spiti's shale", "Govtul", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Rare_stones_called_saligram.JPG"),
   pillars: photo("pillars", 800, 471, "Dhankar village beneath eroded rock pillars", "Sumita Roy Dutta", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Dhankar_village.jpg"),
@@ -289,6 +289,26 @@ export const guideEntries: GuideEntry[] = [
     where: "Circling over pastures with livestock",
     note: "A huge, pale vulture, often seen in groups riding the midday thermals.",
     photo: commonsPhotos.griffon,
+  },
+  {
+    id: "eurasian-eagle-owl",
+    name: "Eurasian eagle-owl",
+    latin: "Bubo bubo",
+    category: "birds",
+    months: allYear,
+    where: "Cliffs and boulder slopes around the village, hunting at dusk",
+    note: "The largest owl here, with orange eyes and long ear tufts. Its deep hoo-oo carries across the valley on still winter nights, and it hunts hares, pikas and chukar.",
+    photo: commonsPhotos.eagleowl,
+  },
+  {
+    id: "little-owl",
+    name: "Little owl",
+    latin: "Athene noctua",
+    category: "birds",
+    months: allYear,
+    where: "Field walls, rock piles and old buildings near the villages",
+    note: "A small, flat-headed owl with fierce yellow eyes. Often out by day, bobbing on a wall or rock when it spots you, and feeding on beetles, voles and small birds.",
+    photo: commonsPhotos.littleowl,
   },
   {
     id: "snowcock",
@@ -661,7 +681,13 @@ export const guideEntries: GuideEntry[] = [
     best: range(8, 9),
     where: "The terraced fields of Kibber, Chicham and every village",
     note: "Spiti's staple: roasted and ground into tsampa, and brewed into chhang. Sown in May, it turns gold for the harvest in August and September.",
-    photo: commonsPhotos.barley,
+    photo: {
+      src: "/media/field-guide/barley.jpg",
+      width: 800,
+      height: 600,
+      alt: "A green barley field bending in the wind, between steep valley walls under a cloudy blue sky",
+      credit: { author: "Akshata Anand" },
+    },
   },
   {
     id: "green-peas",
@@ -672,7 +698,13 @@ export const guideEntries: GuideEntry[] = [
     best: range(7, 9),
     where: "Village fields across the valley",
     note: "Spiti's sweet peas are a prized cash crop, picked in late summer and sent down to the plains.",
-    photo: commonsPhotos.pea,
+    photo: {
+      src: "/media/field-guide/pea.jpg",
+      width: 800,
+      height: 438,
+      alt: "Plump green pea pods hanging on leafy plants, with brown mountains and clouds behind",
+      credit: { author: "Akshata Anand" },
+    },
   },
   {
     id: "black-peas",
@@ -684,17 +716,12 @@ export const guideEntries: GuideEntry[] = [
     best: range(8, 9),
     where: "Village fields, alongside the barley",
     note: "A hardy, dark-seeded field pea grown in Spiti for generations. The dried peas keep through the winter and are cooked into warming soups and dal.",
-    // Stand-in until we have our own photo of Spiti's black peas.
     photo: {
       src: "/media/field-guide/black-pea.jpg",
       width: 800,
-      height: 800,
-      alt: "A heap of dried brown field peas, a close relative of Spiti's black peas",
-      credit: {
-        author: "CalleColor",
-        license: "CC BY-SA 4.0",
-        source: "https://commons.wikimedia.org/wiki/File:Gr%C3%A5%C3%A4rt_odlad_och_torkad_i_Dalarna,_Sverige_2017.jpg",
-      },
+      height: 600,
+      alt: "Pink and deep maroon flowers of the black pea in a field below a bare hillside",
+      credit: { author: "Akshata Anand" },
     },
   },
 
